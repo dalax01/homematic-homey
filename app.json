@@ -1,0 +1,176 @@
+{
+  "id": "com.dalax.homematicip",
+  "version": "0.0.1",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "brandColor": "#97c800",
+  "name": {
+    "en": "Homematic IP"
+  },
+  "description": {
+    "en": "Connect your Homematic IP Cloud devices to Homey. Alpha — largely untested, provided as-is with no warranty and no support."
+  },
+  "category": [
+    "climate"
+  ],
+  "tags": {
+    "en": [
+      "homematic",
+      "homematic ip",
+      "eq-3",
+      "thermostat",
+      "heating"
+    ]
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Jeffrey Kriegsman"
+  },
+  "bugs": {
+    "url": "https://github.com/dalax01/homematic-homey/issues"
+  },
+  "source": "https://github.com/dalax01/homematic-homey",
+  "drivers": [
+    {
+      "id": "thermostat",
+      "name": {
+        "en": "Homematic IP Thermostat"
+      },
+      "class": "thermostat",
+      "capabilities": [
+        "measure_temperature",
+        "target_temperature",
+        "measure_humidity"
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 5,
+          "max": 30,
+          "step": 0.5
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/thermostat/assets/images/small.png",
+        "large": "/drivers/thermostat/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Enter your Access Point SGTIN (and PIN if you set one), tap Log In, then PRESS THE BLUE BUTTON on the access point within 60 seconds — unless it is already paired."
+            },
+            "usernameLabel": {
+              "en": "Access Point SGTIN"
+            },
+            "usernamePlaceholder": {
+              "en": "3014F711A000..."
+            },
+            "passwordLabel": {
+              "en": "System PIN (leave empty if you have none)"
+            },
+            "passwordPlaceholder": {
+              "en": "optional"
+            }
+          },
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    },
+    {
+      "id": "switch",
+      "name": {
+        "en": "Homematic IP Switch (metered)"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff",
+        "measure_power",
+        "meter_power"
+      ],
+      "capabilitiesOptions": {
+        "onoff": {
+          "setable": false,
+          "title": {
+            "en": "Heating"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/switch/assets/images/small.png",
+        "large": "/drivers/switch/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "title": {
+              "en": "Enter your Access Point SGTIN (and PIN if you set one), tap Log In, then PRESS THE BLUE BUTTON on the access point within 60 seconds — unless it is already paired."
+            },
+            "usernameLabel": {
+              "en": "Access Point SGTIN"
+            },
+            "usernamePlaceholder": {
+              "en": "3014F711A000..."
+            },
+            "passwordLabel": {
+              "en": "System PIN (leave empty if you have none)"
+            },
+            "passwordPlaceholder": {
+              "en": "optional"
+            }
+          },
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ]
+}

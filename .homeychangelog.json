@@ -1,0 +1,5 @@
+{
+  "0.0.1": {
+    "en": "Initial alpha release — largely untested, provided as-is with no warranty or support. Connect Homematic IP Cloud thermostats (e.g. HmIP-BWTH) to read temperature and humidity and control the target temperature, plus read-only power monitoring for metered switch actuators (e.g. HmIP-FSM16)."
+  }
+}
